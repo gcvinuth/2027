@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nocturne of Grace · New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="state-countdown">
+  <!-- Painterly Background & Light Bloom -->
+  <div class="sky-backdrop" aria-hidden="true"></div>
+  <div class="horizon-aura" aria-hidden="true"></div>
+  <div class="light-bloom" id="lightBloom" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Interactive Canvas Layers -->
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Gilded Museum Frame Corners -->
+  <div class="art-frame" aria-hidden="true">
+    <span class="frame-corner tl"></span>
+    <span class="frame-corner tr"></span>
+    <span class="frame-corner bl"></span>
+    <span class="frame-corner br"></span>
+    <div class="frame-line top"></div>
+    <div class="frame-line bottom"></div>
+    <div class="frame-line left"></div>
+    <div class="frame-line right"></div>
+  </div>
+
+  <!-- Celestial Rose Window / Astrolabe Halo SVG -->
+  <div class="astrolabe-wrap" id="astrolabeWrap" aria-hidden="true">
+    <svg class="astrolabe" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="haloCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff6d6" stop-opacity="0.72" />
+          <stop offset="22%" stop-color="#f2cf78" stop-opacity="0.32" />
+          <stop offset="55%" stop-color="#9e7428" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#05070e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f7e2a4" stop-opacity="0.95" />
+          <stop offset="50%" stop-color="#c99b42" stop-opacity="0.75" />
+          <stop offset="100%" stop-color="#f3d892" stop-opacity="0.95" />
+        </linearGradient>
+        <linearGradient id="goldSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f4dca0" stop-opacity="0.55" />
+          <stop offset="50%" stop-color="#c99b42" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#f4dca0" stop-opacity="0.55" />
+        </linearGradient>
+      </defs>
+
+      <!-- Warm radial halo glow -->
+      <circle cx="400" cy="400" r="360" fill="url(#haloCore)" />
+
+      <!-- Outer celestial rings -->
+      <g class="ring-slow">
+        <circle cx="400" cy="400" r="348" fill="none" stroke="url(#goldSoft)" stroke-width="0.9" />
+        <circle cx="400" cy="400" r="334" fill="none" stroke="url(#goldStroke)" stroke-width="0.7" stroke-dasharray="2 10" />
+        <circle cx="400" cy="400" r="312" fill="none" stroke="url(#goldSoft)" stroke-width="0.8" />
+        <g id="outerTicks"></g>
+      </g>
+
+      <!-- Sacred geometry 12-petal rose window -->
+      <g class="ring-reverse">
+        <circle cx="400" cy="400" r="268" fill="none" stroke="url(#goldStroke)" stroke-width="0.85" opacity="0.7" />
+        <circle cx="400" cy="400" r="254" fill="none" stroke="url(#goldSoft)" stroke-width="0.6" stroke-dasharray="6 6" />
+        <g id="rosePetals"></g>
+      </g>
+
+      <!-- Inner astrolabe ring -->
+      <g class="ring-inner">
+        <circle cx="400" cy="400" r="178" fill="none" stroke="url(#goldStroke)" stroke-width="1" opacity="0.75" />
+        <circle cx="400" cy="400" r="164" fill="none" stroke="url(#goldSoft)" stroke-width="0.6" />
+        <polygon points="400,222 554,489 246,489" fill="none" stroke="url(#goldSoft)" stroke-width="0.7" opacity="0.45" />
+        <polygon points="400,578 554,311 246,311" fill="none" stroke="url(#goldSoft)" stroke-width="0.7" opacity="0.45" />
+      </g>
+
+      <!-- Star of Bethlehem radiant flare -->
+      <g class="bethlehem-star" transform="translate(400, 400)">
+        <path d="M0,-128 Q4,-14 14,0 Q4,14 0,128 Q-4,14 -14,0 Q-4,-14 0,-128 Z" fill="url(#goldStroke)" opacity="0.32" />
+        <path d="M-128,0 Q-14,-4 0,-14 Q14,-4 128,0 Q14,4 0,14 Q-14,4 -128,0 Z" fill="url(#goldStroke)" opacity="0.32" />
+        <path d="M0,-70 Q6,-8 70,0 Q6,8 0,70 Q-6,8 -70,0 Q-6,-8 0,-70 Z" transform="rotate(45)" fill="url(#goldStroke)" opacity="0.24" />
+        <!-- Delicate luminous cross at center -->
+        <rect x="-1.6" y="-42" width="3.2" height="84" rx="1.6" fill="#fff3c9" opacity="0.78" />
+        <rect x="-26" y="-15" width="52" height="3.2" rx="1.6" fill="#fff3c9" opacity="0.78" />
+        <circle cx="0" cy="-13.4" r="6" fill="#fff9e6" opacity="0.9" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- Ornate Header Crest -->
+    <header class="crest">
+      <div class="crest-ornament">
+        <span class="crest-line"></span>
+        <span class="crest-diamond">✦</span>
+        <span class="crest-line"></span>
+      </div>
+      <p class="crest-latin">Anno Domini · MMXXVI → MMXXVII</p>
+    </header>
+
+    <!-- Countdown View -->
+    <section class="panel panel-countdown" id="countdownPanel" aria-live="polite">
+      <p class="eyebrow">A Nocturne of Light &amp; Grace</p>
+      <h1 class="main-title">
+        <span class="script-accent">Counting Down to</span>
+        <span class="display-line">The Dawn of 2027</span>
+      </h1>
+
+      <div class="timer-grid" id="timerGrid" role="timer" aria-label="Time remaining until Midnight January 1, 2027">
+        <div class="time-card" id="daysCard" hidden>
+          <span class="time-value" id="days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <span class="time-sep" id="daysSep" hidden>·</span>
+        <div class="time-card">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <span class="time-sep">:</span>
+        <div class="time-card">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <span class="time-sep">:</span>
+        <div class="time-card">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="countdown-divider" aria-hidden="true">
+        <span></span>
+        <i>✟</i>
+        <span></span>
+      </div>
+
+      <blockquote class="prelude-quote" id="preludeQuote">
+        <p class="quote-text">“The light shines in the darkness, and the darkness has not overcome it.”</p>
+        <footer class="quote-source">— John 1:5</footer>
+      </blockquote>
+
+      <p class="target-caption" id="targetCaption">Until 12:00 AM · January 1, 2027</p>
+    </section>
+
+    <!-- Midnight Celebration View -->
+    <section class="panel panel-celebration" id="celebrationPanel" aria-live="polite" hidden>
+      <div class="celebration-halo-badge">
+        <span class="badge-star">✦</span>
+        <span>Midnight · January 1, 2027</span>
+        <span class="badge-star">✦</span>
+      </div>
+
+      <h1 class="celebration-title">
+        <span class="script-accent gold-shimmer">Happy New Year</span>
+        <span class="year-display">2027</span>
+      </h1>
+
+      <div class="proclamation-card">
+        <span class="proclamation-ornament">✟</span>
+        <p class="proclamation-text">Jesus has turned <strong>2026</strong> years old.</p>
+        <p class="proclamation-sub">May His grace, mercy, and peace illuminate every step of this new year.</p>
+      </div>
+
+      <div class="quote-gallery" id="quoteGallery">
+        <button class="quote-nav prev" id="prevQuoteBtn" type="button" aria-label="Previous quote">‹</button>
+
+        <figure class="quote-frame" id="quoteFrame">
+          <blockquote class="celebration-quote-text" id="celebrationQuoteText"></blockquote>
+          <figcaption class="celebration-quote-author" id="celebrationQuoteAuthor"></figcaption>
+        </figure>
+
+        <button class="quote-nav next" id="nextQuoteBtn" type="button" aria-label="Next quote">›</button>
+      </div>
+
+      <div class="quote-controls">
+        <div class="quote-dots" id="quoteDots" role="tablist" aria-label="Choose a Christian quote"></div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quoteProgress"></div>
+        </div>
+      </div>
+
+      <div class="celebration-actions">
+        <button class="btn-gold" id="burstBtn" type="button">
+          <span>✦</span> Celebrate Again
+        </button>
+        <button class="btn-ghost" id="backToTimerBtn" type="button">
+          Return to Countdown
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Museum Control Dock -->
+  <footer class="control-dock" aria-label="Experience controls">
+    <button class="dock-btn" id="soundToggle" type="button" aria-pressed="false" title="Toggle midnight chime audio">
+      <span class="dock-icon" id="soundIcon">♪</span>
+      <span class="dock-label" id="soundLabel">Sound Off</span>
+    </button>
+    <span class="dock-sep" aria-hidden="true">·</span>
+    <button class="dock-btn" id="previewBtn" type="button" title="Preview the 12:00 AM celebration">
+      <span class="dock-icon">✧</span>
+      <span class="dock-label" id="previewLabel">Preview 12:00 AM</span>
+    </button>
+    <span class="dock-sep" aria-hidden="true">·</span>
+    <button class="dock-btn" id="fullscreenBtn" type="button" title="Toggle fullscreen art view">
+      <span class="dock-icon">⛶</span>
+      <span class="dock-label">Fullscreen</span>
+    </button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
